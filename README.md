@@ -15,6 +15,24 @@ There are two implementations: the original, in one file of standard-library Pyt
 native C port in `c/` that builds `memscope.exe` and `ptrscan.exe`. They behave the same --
 see "The C port" below for how that is checked.
 
+## How it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.png">
+  <img alt="Architecture: your commands go to memscope or ptrscan, which read the running program through the Windows API" src="assets/architecture-light.png">
+</picture>
+
+The usual loop, from a number you can see to the one address that holds it:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/workflow-dark.png">
+  <img alt="Workflow: scan, change the value, next, list, repeat until one address is left, then a pointer scan if it moves" src="assets/workflow-light.png">
+</picture>
+
+This is the first scan, which walks through memory and keeps every address that holds the value:
+
+![Code: find_aligned and the first_scan method in memscope.py](assets/code.png)
+
 ## Requirements
 
 - Windows, 64-bit.
