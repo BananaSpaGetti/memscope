@@ -33,6 +33,52 @@ This is the first scan, which walks through memory and keeps every address that 
 
 ![Code: find_aligned and the first_scan method in memscope.py](assets/code.png)
 
+<details>
+<summary>Show the code to copy</summary>
+
+Lines 192 to 227 of [`memscope.py`](memscope.py):
+
+```python
+def find_aligned(data, needle, align):
+    """Offsets of `needle` in `data` at `align`-byte boundaries."""
+    return [m.start() for m in re.finditer(re.escape(needle), data) if m.start() % align == 0]
+
+
+class Scanner:
+    def __init__(self, process):
+        self.process = process
+        self.kind = "int32"
+        self.candidates = None            # {address: last_value} or None before first scan
+
+    # --- scanning -----------------------------------------------------------------------
+
+    def first_scan(self, value):
+        needle = pack(value, self.kind)
+        _, size = TYPES[self.kind]
+        align = size if size in (1, 2, 4, 8) else 4
+        found = {}
+        scanned = 0
+        for base, region in self.process.regions():
+            offset = 0
+            while offset < region:
+                span = min(4 * 1024 * 1024, region - offset)
+                data = self.process.read(base + offset, span)
+                if data:
+                    scanned += len(data)
+                    for at in find_aligned(data, needle, align):
+                        found[base + offset + at] = unpack(data[at:at + size], self.kind)
+                        if len(found) >= MAX_HITS:
+                            self.candidates = found
+                            return found
+                offset += span
+            if scanned >= MAX_SCAN_BYTES:
+                break
+        self.candidates = found
+        return found
+```
+
+</details>
+
 ## Requirements
 
 - Windows, 64-bit.
