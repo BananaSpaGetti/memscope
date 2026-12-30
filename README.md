@@ -1,7 +1,50 @@
 # MemScope
 
-A small, general memory scanner for 64-bit Windows processes, in one file of standard-library
-Python. It reads and searches the live memory of any process you have the rights to open, and
+Find where a running Windows program keeps a number, then change it while the program runs.
+
+Free, one file of standard-library Python, for 64-bit Windows. It comes with a small practice
+window, so you can try it without touching any other program.
+
+**[Download memscope.zip](https://github.com/BananaSpaGetti/memscope/releases/latest/download/memscope.zip)**
+(needs [Python 3](https://www.python.org/downloads/))
+
+## Try it on the practice window
+
+1. Unzip the file and open the folder that has `memscope.py` in it.
+2. Click the folder's address bar, type `cmd` and press Enter. A terminal opens in that folder.
+3. Start the practice window:
+
+   ```
+   start py practice.py
+   ```
+
+   It shows a number of coins and, at the bottom, the exact command to attach to it.
+4. Type that command in the terminal, for example `py memscope.py scan 42856`.
+5. Find the coins. This is a real run on Windows 11; your numbers will be different:
+
+   ```
+   memscope> scan 6036              the number in the window
+   2 addresses hold 6036
+                                    now press Spend in the window: 5669
+   memscope> next 5669              the new number
+   1 left
+   memscope> list
+     0x20AD2BC7298 = 5669
+   memscope> write 0x20AD2BC7298 999999
+     0x20AD2BC7298 is 5669, write 999999? [y/N] y
+     written
+   ```
+
+The window now shows 999999. The first scan finds more than one address because the program also
+remembers the number you started with; only the real one follows the change. If more than one is
+still left, press a button and use `next` again. If Windows does not know `py`, type `python`
+instead.
+
+Use it on your own programs, or on ones you have permission to inspect.
+
+## What it does
+
+It reads and searches the live memory of any process you have the rights to open, and
 narrows a set of candidate addresses the way Cheat Engine or scanmem do -- scan for a value,
 let it change, scan again for what changed, until one address is left.
 
