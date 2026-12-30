@@ -5,7 +5,7 @@ Find where a running Windows program keeps a number, then change it while the pr
 Free, one file of standard-library Python, for 64-bit Windows. It comes with a small practice
 window, so you can try it without touching any other program.
 
-**[Download memscope.zip](https://github.com/BananaSpaGetti/memscope/releases/latest/download/memscope.zip)**
+**[Download the ZIP](https://github.com/BananaSpaGetti/memscope/archive/refs/heads/main.zip)**
 (needs [Python 3](https://www.python.org/downloads/))
 
 ## Try it on the practice window
