@@ -58,7 +58,7 @@ TIMEOUT = 15  # seconds; every subprocess call in this harness is bounded by thi
 
 # "C:\Users" is a generic Windows path prefix, not personal, and safe to write here. The
 # machine owner's name must not appear as a literal in this file -- it ships inside the
-# public zip (see the project's CLAUDE.md on personal data), and a literal name here would
+# public zip (see the project's notes on personal data), and a literal name here would
 # itself be the leak this guard exists to catch -- so it is read off the running machine's
 # own home directory at import time instead of hardcoded.
 def _leak_strings():
